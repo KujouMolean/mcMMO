@@ -17,7 +17,6 @@ import com.gmail.nossr50.util.text.McMMOMessageType;
 import com.gmail.nossr50.util.text.TextComponentFactory;
 import java.time.LocalDate;
 import net.kyori.adventure.audience.Audience;
-import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.TextColor;
@@ -133,19 +132,17 @@ public class NotificationManager {
             return;
         }
 
-        final Audience audience = mcMMO.getAudiences().player(player);
-
         Component notificationTextComponent = customEvent.getNotificationTextComponent();
         if (customEvent.getChatMessageType() == McMMOMessageType.ACTION_BAR) {
-            audience.sendActionBar(notificationTextComponent);
+            player.sendActionBar(notificationTextComponent);
 
             // If the message is being sent to the action bar we need to check if a copy is also sent to the chat system
             if (customEvent.isMessageAlsoBeingSentToChat()) {
                 //Send copy to chat system
-                audience.sendMessage(notificationTextComponent);
+                player.sendMessage(notificationTextComponent);
             }
         } else {
-            audience.sendMessage(notificationTextComponent);
+            player.sendMessage(notificationTextComponent);
         }
     }
 
@@ -207,7 +204,7 @@ public class NotificationManager {
         }
 
         //CHAT MESSAGE
-        mcMMO.getAudiences().player(mmoPlayer.getPlayer()).sendMessage(Identity.nil(),
+        mmoPlayer.getPlayer().sendMessage(
                 TextComponentFactory.getSubSkillUnlockedNotificationComponents(
                         mmoPlayer.getPlayer(), subSkillType));
 
@@ -328,8 +325,8 @@ public class NotificationManager {
 
             if (remainder == 0) {
                 //Grab appropriate audience
-                Audience audience = mcMMO.getAudiences()
-                        .filter(getLevelUpBroadcastPredicate(mmoPlayer.getPlayer()));
+                Audience audience = mcMMO.audience(
+                        getLevelUpBroadcastPredicate(mmoPlayer.getPlayer()));
                 //TODO: Make prettier
                 HoverEvent<Component> levelMilestoneHover = Component.text(
                                 mmoPlayer.getPlayer().getName())
@@ -378,8 +375,8 @@ public class NotificationManager {
 
             if (remainder == 0) {
                 //Grab appropriate audience
-                Audience audience = mcMMO.getAudiences()
-                        .filter(getPowerLevelUpBroadcastPredicate(mmoPlayer.getPlayer()));
+                Audience audience = mcMMO.audience(
+                        getPowerLevelUpBroadcastPredicate(mmoPlayer.getPlayer()));
                 //TODO: Make prettier
                 HoverEvent<Component> levelMilestoneHover = Component.text(
                                 mmoPlayer.getPlayer().getName())

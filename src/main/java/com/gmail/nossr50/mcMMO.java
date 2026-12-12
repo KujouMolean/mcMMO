@@ -77,12 +77,14 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.logging.Level;
-import net.kyori.adventure.platform.bukkit.BukkitAudiences;
+import net.kyori.adventure.audience.Audience;
 import net.shatteredlands.shatt.backup.ZipLibrary;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.metadata.FixedMetadataValue;
@@ -110,9 +112,6 @@ public class mcMMO extends JavaPlugin {
     private SkillTools skillTools;
 
     private static boolean serverShutdownExecuted = false;
-
-    /* Adventure */
-    private static BukkitAudiences audiences;
 
     /* Blacklist */
     private static WorldBlacklist worldBlacklist;
@@ -170,7 +169,7 @@ public class mcMMO extends JavaPlugin {
             getLogger().setFilter(new LogFilter(this));
 
             // Determine game version before moving forward
-            final String versionStr = Bukkit.getVersion();
+            final String versionStr = Bukkit.getMinecraftVersion();
             try {
                 minecraftGameVersion = MinecraftGameVersionFactory.calculateGameVersion(versionStr);
             } catch (Exception e) {
@@ -332,9 +331,6 @@ public class mcMMO extends JavaPlugin {
 
         //Init the blacklist
         worldBlacklist = new WorldBlacklist(this);
-
-        //Set up Adventure's audiences
-        audiences = BukkitAudiences.create(this);
 
         transientMetadataTools = new TransientMetadataTools(this);
 
@@ -756,8 +752,9 @@ public class mcMMO extends JavaPlugin {
         return worldBlacklist;
     }
 
-    public static BukkitAudiences getAudiences() {
-        return audiences;
+    public static Audience audience(Predicate<CommandSender> filter) {
+        return Bukkit.getServer().filterAudience(
+                audience -> audience instanceof CommandSender sender && filter.test(sender));
     }
 
     public static boolean isProjectKorraEnabled() {

@@ -15,7 +15,6 @@ import com.gmail.nossr50.util.skills.RankUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -86,7 +85,7 @@ public class TextComponentFactory {
 
         wikiLinkComponent.hoverEvent(HoverEvent.showText(componentBuilder.build()));
 
-        mcMMO.getAudiences().player(player).sendMessage(wikiLinkComponent);
+        player.sendMessage(wikiLinkComponent);
     }
 
     public static void sendPlayerUrlHeader(Player player) {
@@ -100,7 +99,7 @@ public class TextComponentFactory {
         TextComponent emptySpace = Component.space();
 
         // TODO: Update system msg API
-        mcMMO.getAudiences().player(player).sendMessage(Component.textOfChildren(
+        player.sendMessage(Component.textOfChildren(
                 prefix,
                 getWebLinkTextComponent(McMMOWebLinks.WEBSITE),
                 emptySpace,
@@ -126,8 +125,6 @@ public class TextComponentFactory {
      */
     public static void sendPlayerSubSkillList(@NotNull Player player,
             @NotNull List<Component> subSkillComponents) {
-        final Audience audience = mcMMO.getAudiences().player(player);
-
         //@ Signs, done for style
         Component space = Component.space();
         TextComponent atSignComponent = Component.text(
@@ -144,7 +141,7 @@ public class TextComponentFactory {
 
         //Send each group
         for (Component curLine : individualLinesToSend) {
-            audience.sendMessage(curLine);
+            player.sendMessage(curLine);
         }
     }
 

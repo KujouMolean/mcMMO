@@ -16,7 +16,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import com.molean.folia.adapter.FoliaAdapter;
-import com.molean.folia.adapter.scoreborad.FoliaScoreboard;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -210,7 +209,7 @@ public class ScoreboardManager {
 
         //Hacky world blacklist fix
         if (player.isOnline() && player.isValid()) {
-            if (FoliaAdapter.getFoliaScoreboardManager() != null){
+            if (FoliaAdapter.getFoliaScoreboardManager() != null) {
                 FoliaAdapter.getFoliaScoreboardManager().setPlayerScoreboard(player, FoliaAdapter.getFoliaScoreboardManager().getMainScoreboard());
             }
         }

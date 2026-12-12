@@ -13,8 +13,7 @@ public class MinecraftGameVersionFactory {
 
         LogUtils.debug(mcMMO.p.getLogger(), "Platform String: " + platformVersionString);
 
-        // Gets two numbers separated by . and optional third number after next dot. Must end with - or _
-        Matcher versionMatch = Pattern.compile("(\\d+)\\.(\\d+)(?:\\.(\\d+))?[-_].*")
+        Matcher versionMatch = Pattern.compile("(\\d+)\\.(\\d+)(?:\\.(\\d+))?")
                 .matcher(platformVersionString);
 
         if (versionMatch.find()) {

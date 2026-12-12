@@ -52,7 +52,7 @@ public class PartyChatMailer extends AbstractChatMailer {
      * @return an {@link Audience} of party members
      */
     public @NotNull Audience constructPartyAudience(@NotNull Party party) {
-        return mcMMO.getAudiences().filter(party.getSamePartyPredicate());
+        return mcMMO.audience(party.getSamePartyPredicate());
     }
 
     /**

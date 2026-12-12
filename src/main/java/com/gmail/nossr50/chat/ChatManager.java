@@ -15,7 +15,6 @@ import com.gmail.nossr50.util.Permissions;
 import com.gmail.nossr50.util.text.StringUtils;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.TextComponent;
-import org.bukkit.command.ConsoleCommandSender;
 import org.jetbrains.annotations.NotNull;
 
 //TODO: Micro optimization - Cache audiences and update cache when needed
@@ -33,8 +32,7 @@ public class ChatManager {
         partyChatMailer = new PartyChatMailer(pluginRef);
 
         this.consoleAuthor = new ConsoleAuthor(LocaleLoader.getString("Chat.Identity.Console"));
-        this.consoleAudience = mcMMO.getAudiences()
-                .filter((cs) -> cs instanceof ConsoleCommandSender);
+        this.consoleAudience = pluginRef.getServer().getConsoleSender();
         this.isChatEnabled = ChatConfig.getInstance().isChatEnabled();
     }
 
@@ -204,11 +202,10 @@ public class ChatManager {
     /**
      * Sends just the console a message
      *
-     * @param author author of the message
      * @param message message contents in component form
      */
-    public void sendConsoleMessage(@NotNull Author author, @NotNull TextComponent message) {
-        consoleAudience.sendMessage(author, message);
+    public void sendConsoleMessage(@NotNull TextComponent message) {
+        consoleAudience.sendMessage(message);
     }
 
     /**

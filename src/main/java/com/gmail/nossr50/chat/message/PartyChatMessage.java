@@ -49,7 +49,7 @@ public class PartyChatMessage extends AbstractChatMessage {
          */
 
         //Sends to everyone but console
-        audience.sendMessage(author, componentMessage);
+        audience.sendMessage(componentMessage);
         final TextComponent spyMessage = LocaleLoader.getTextComponent(
                 "Chat.Spy.Party",
                 author.getAuthoredName(ChatChannel.PARTY), rawMessage, party.getName());
@@ -59,7 +59,7 @@ public class PartyChatMessage extends AbstractChatMessage {
 
         //Console message
         if (ChatConfig.getInstance().isConsoleIncludedInAudience(ChatChannel.PARTY)) {
-            mcMMO.p.getChatManager().sendConsoleMessage(author, spyMessage);
+            mcMMO.p.getChatManager().sendConsoleMessage(spyMessage);
         }
     }
 
@@ -80,9 +80,7 @@ public class PartyChatMessage extends AbstractChatMessage {
 
                 //Only message admins not part of this party
                 if (adminParty == null || adminParty != getParty()) {
-                    //TODO: Hacky, rewrite later
-                    Audience audience = mcMMO.getAudiences().player(player);
-                    audience.sendMessage(spyMessage);
+                    player.sendMessage(spyMessage);
                 }
             }
         }

@@ -1,10 +1,11 @@
 package com.gmail.nossr50.chat.author;
 
 import com.gmail.nossr50.datatypes.chat.ChatChannel;
-import net.kyori.adventure.identity.Identity;
+import java.util.UUID;
 import org.jetbrains.annotations.NotNull;
 
-public interface Author extends Identity {
+public interface Author {
+    @NotNull UUID uuid();
 
     /**
      * The name of this author as used in mcMMO chat This is the {@link String} representation of
