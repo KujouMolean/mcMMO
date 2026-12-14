@@ -1,5 +1,7 @@
 package com.gmail.nossr50.util.scoreboards;
 
+import com.molean.folia.adapter.FoliaAdapter;
+import com.molean.folia.adapter.scoreborad.FoliaScoreboard;
 import com.gmail.nossr50.datatypes.database.PlayerStat;
 import com.gmail.nossr50.datatypes.player.McMMOPlayer;
 import com.gmail.nossr50.datatypes.player.PlayerProfile;
@@ -236,9 +238,9 @@ public class ScoreboardManager {
         }
 
         final boolean isFolia = PaperUtil.isFolia();
-        final ScoreboardBackendType selectedType = ScoreboardBackendSelector.select(
-                isFolia,
-                mcMMO.getMinecraftGameVersion());
+        final ScoreboardBackendType selectedType = FoliaAdapter.getFoliaScoreboardManager() != null
+                ? ScoreboardBackendType.BUKKIT
+                : ScoreboardBackendSelector.select(isFolia, mcMMO.getMinecraftGameVersion());
         backendType = selectedType;
 
         if (selectedType != ScoreboardBackendType.BUKKIT) {
@@ -337,8 +339,8 @@ public class ScoreboardManager {
         // down, and straggler quit events after teardownAll() must not re-initialize one.
         if (backend != null) {
             if (backendType == ScoreboardBackendType.BUKKIT && player.isOnline()
-                    && player.isValid() && Bukkit.getScoreboardManager() != null) {
-                player.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
+                    && player.isValid() && FoliaAdapter.getFoliaScoreboardManager() != null) {
+                FoliaAdapter.getFoliaScoreboardManager().setPlayerScoreboard(player, (FoliaScoreboard) FoliaAdapter.getFoliaScoreboardManager().getMainScoreboard());
             }
 
             backend.removePowerLevelTag(player);
@@ -610,7 +612,7 @@ public class ScoreboardManager {
      */
     @Deprecated
     public static @Nullable org.bukkit.scoreboard.ScoreboardManager getScoreboardManager() {
-        return mcMMO.p.getServer().getScoreboardManager();
+        return FoliaAdapter.getFoliaScoreboardManager();
     }
 
     public static void changeScoreboard(ScoreboardWrapper wrapper, int displayTime) {
@@ -655,7 +657,7 @@ public class ScoreboardManager {
         ensureBackendReady();
 
         final Scoreboard eventTargetBoard = backend.createEventTargetBoard(player);
-        final Scoreboard currentBoard = player.getScoreboard();
+        final Scoreboard currentBoard = FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(player);
         McMMOScoreboardMakeboardEvent event = new McMMOScoreboardMakeboardEvent(
                 eventTargetBoard, currentBoard, player,
                 ScoreboardEventReason.CREATING_NEW_SCOREBOARD);

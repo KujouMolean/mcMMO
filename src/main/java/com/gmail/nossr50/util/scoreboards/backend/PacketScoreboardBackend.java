@@ -1,5 +1,6 @@
 package com.gmail.nossr50.util.scoreboards.backend;
 
+import com.molean.folia.adapter.FoliaAdapter;
 import com.gmail.nossr50.locale.LocaleLoader;
 import com.gmail.nossr50.mcMMO;
 import java.util.ArrayList;
@@ -45,7 +46,7 @@ public class PacketScoreboardBackend implements ScoreboardBackend {
 
     @Override
     public @NotNull Scoreboard createEventTargetBoard(final @NotNull Player player) {
-        return player.getScoreboard();
+        return FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(player);
     }
 
     @Override

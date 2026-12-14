@@ -16,7 +16,7 @@ public class MinecraftGameVersionFactory {
     // Fallback: matches getBukkitVersion()-style strings where the MC version leads
     // e.g. "1.21.11-R0.1-SNAPSHOT" or "1.21.11-106-0d768aa"
     private static final Pattern BUKKIT_VERSION_PATTERN =
-            Pattern.compile("(\\d+)\\.(\\d+)(?:\\.(\\d+))?[-_].*");
+            Pattern.compile("(\\d+)\\.(\\d+)(?:\\.(\\d+))?(?:[-_].*)?$");
 
     public static @NotNull MinecraftGameVersion calculateGameVersion(
             @NotNull String platformVersionString) {

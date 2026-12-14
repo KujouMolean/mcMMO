@@ -1,12 +1,12 @@
 package com.gmail.nossr50.util.scoreboards.backend;
 
+import com.molean.folia.adapter.FoliaAdapter;
 import com.gmail.nossr50.mcMMO;
 import com.gmail.nossr50.util.LogUtils;
 import com.gmail.nossr50.locale.LocaleLoader;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.megavex.scoreboardlibrary.api.objective.ScoreboardObjective;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
@@ -38,9 +38,9 @@ public class BukkitScoreboardBackend implements ScoreboardBackend {
 
     @Override
     public @NotNull Scoreboard createEventTargetBoard(final @NotNull Player player) {
-        final ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
+        final ScoreboardManager scoreboardManager = FoliaAdapter.getFoliaScoreboardManager();
         if (scoreboardManager == null) {
-            return player.getScoreboard();
+            return FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(player);
         }
         return scoreboardManager.getNewScoreboard();
     }
@@ -102,7 +102,7 @@ public class BukkitScoreboardBackend implements ScoreboardBackend {
             return null;
         }
 
-        final ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
+        final ScoreboardManager scoreboardManager = FoliaAdapter.getFoliaScoreboardManager();
         if (scoreboardManager == null) {
             return null;
         }
@@ -131,7 +131,7 @@ public class BukkitScoreboardBackend implements ScoreboardBackend {
      * nothing left in mcMMO managing it.
      */
     public static void removeLeftoverPowerObjective() {
-        final ScoreboardManager scoreboardManager = Bukkit.getScoreboardManager();
+        final ScoreboardManager scoreboardManager = FoliaAdapter.getFoliaScoreboardManager();
         if (scoreboardManager == null) {
             return;
         }

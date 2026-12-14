@@ -126,7 +126,7 @@ public class NotificationManager {
             return;
         }
 
-        final Audience audience = mcMMO.getAudiences().player(player);
+        final Audience audience = player;
 
         Component notificationTextComponent = customEvent.getNotificationTextComponent();
         if (customEvent.getChatMessageType() == McMMOMessageType.ACTION_BAR) {
@@ -277,7 +277,7 @@ public class NotificationManager {
 
         for (Player player : Bukkit.getServer().getOnlinePlayers()) {
             if (player.isOp() || Permissions.adminChat(player)) {
-                mcMMO.getAudiences().player(player).sendMessage(chatMessage);
+                player.sendMessage(chatMessage);
             }
         }
 
@@ -419,7 +419,7 @@ public class NotificationManager {
             @NotNull Predicate<CommandSender> broadcastPredicate, @NotNull String hoverSummary,
             @NotNull String localeMessage) {
         //Grab appropriate audience
-        final Audience audience = mcMMO.getAudiences().filter(broadcastPredicate);
+        final Audience audience = mcMMO.audience(broadcastPredicate);
         //TODO: Make prettier
         final HoverEvent<Component> levelMilestoneHover = Component.text(
                         mmoPlayer.getPlayer().getName())

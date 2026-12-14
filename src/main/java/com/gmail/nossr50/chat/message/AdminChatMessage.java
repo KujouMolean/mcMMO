@@ -16,7 +16,7 @@ public class AdminChatMessage extends AbstractChatMessage {
 
     @Override
     public void sendMessage() {
-        audience.sendMessage(author, componentMessage);
+        audience.sendMessage(componentMessage);
     }
 
     @Override

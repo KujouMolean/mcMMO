@@ -1,5 +1,6 @@
 package com.gmail.nossr50.util.scoreboards;
 
+import com.molean.folia.adapter.FoliaAdapter;
 import com.gmail.nossr50.datatypes.database.PlayerStat;
 import com.gmail.nossr50.datatypes.player.McMMOPlayer;
 import com.gmail.nossr50.datatypes.player.PlayerProfile;
@@ -17,7 +18,6 @@ import com.gmail.nossr50.util.scoreboards.backend.PlayerBoard;
 import com.gmail.nossr50.util.scoreboards.backend.SidebarLine;
 import com.gmail.nossr50.util.skills.SkillTools;
 import com.tcoded.folialib.wrapper.task.WrappedTask;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Scoreboard;
@@ -167,8 +167,8 @@ public class ScoreboardWrapper {
         final Scoreboard previousBoard = playerBoard.show();
 
         if (ScoreboardManager.isBukkitBackendActive()) {
-            if (alreadyShown && oldBoard == null && Bukkit.getScoreboardManager() != null) {
-                oldBoard = Bukkit.getScoreboardManager().getMainScoreboard();
+            if (alreadyShown && oldBoard == null && FoliaAdapter.getFoliaScoreboardManager() != null) {
+                oldBoard = FoliaAdapter.getFoliaScoreboardManager().getMainScoreboard();
             } else if (!alreadyShown) {
                 oldBoard = previousBoard;
             }
@@ -225,7 +225,7 @@ public class ScoreboardWrapper {
             if (oldBoard != null && isBoardShown()) {
                 McMMOScoreboardRevertEvent event = new McMMOScoreboardRevertEvent(
                         oldBoard,
-                        onlinePlayer.getScoreboard(),
+                        FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(onlinePlayer),
                         onlinePlayer,
                         ScoreboardEventReason.REVERTING_BOARD);
                 onlinePlayer.getServer().getPluginManager().callEvent(event);
@@ -240,8 +240,8 @@ public class ScoreboardWrapper {
             }
         } else if (isBoardShown()) {
             McMMOScoreboardRevertEvent event = new McMMOScoreboardRevertEvent(
-                    onlinePlayer.getScoreboard(),
-                    onlinePlayer.getScoreboard(),
+                    FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(onlinePlayer),
+                    FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(onlinePlayer),
                     onlinePlayer,
                     ScoreboardEventReason.REVERTING_BOARD);
             onlinePlayer.getServer().getPluginManager().callEvent(event);

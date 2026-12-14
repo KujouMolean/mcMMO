@@ -1,5 +1,7 @@
 package com.gmail.nossr50.util.scoreboards.backend;
 
+import com.molean.folia.adapter.FoliaAdapter;
+import com.molean.folia.adapter.scoreborad.FoliaScoreboard;
 import com.gmail.nossr50.events.scoreboard.McMMOScoreboardObjectiveEvent;
 import com.gmail.nossr50.events.scoreboard.ScoreboardEventReason;
 import com.gmail.nossr50.events.scoreboard.ScoreboardObjectiveEventReason;
@@ -10,7 +12,6 @@ import com.gmail.nossr50.datatypes.player.McMMOPlayer;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
@@ -40,26 +41,26 @@ public class BukkitPlayerBoard implements PlayerBoard {
 
     @Override
     public @Nullable Scoreboard show() {
-        final Scoreboard previousBoard = owner.getScoreboard();
-        owner.setScoreboard(scoreboard);
+        final Scoreboard previousBoard = FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(owner);
+        FoliaAdapter.getFoliaScoreboardManager().setPlayerScoreboard(owner, (FoliaScoreboard) scoreboard);
         return previousBoard;
     }
 
     @Override
     public void hide(final @NotNull Player targetPlayer, final @Nullable Scoreboard targetBoard) {
         if (targetBoard != null) {
-            targetPlayer.setScoreboard(targetBoard);
+            FoliaAdapter.getFoliaScoreboardManager().setPlayerScoreboard(targetPlayer, (FoliaScoreboard) targetBoard);
             return;
         }
 
-        if (Bukkit.getScoreboardManager() != null) {
-            targetPlayer.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
+        if (FoliaAdapter.getFoliaScoreboardManager() != null) {
+            FoliaAdapter.getFoliaScoreboardManager().setPlayerScoreboard(targetPlayer, (FoliaScoreboard) FoliaAdapter.getFoliaScoreboardManager().getMainScoreboard());
         }
     }
 
     @Override
     public boolean isShown() {
-        return owner.getScoreboard() == scoreboard;
+        return FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(owner) == scoreboard;
     }
 
     @Override

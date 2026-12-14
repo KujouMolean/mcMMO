@@ -33,7 +33,7 @@ public class AdminChatMailer extends AbstractChatMailer {
      * @return an audience of admins
      */
     public @NotNull Audience constructAudience() {
-        return mcMMO.getAudiences().filter(predicate());
+        return mcMMO.audience(predicate());
     }
 
     /**

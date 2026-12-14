@@ -1,5 +1,6 @@
 package com.gmail.nossr50.util.scoreboards.backend;
 
+import com.molean.folia.adapter.FoliaAdapter;
 import net.megavex.scoreboardlibrary.api.objective.ScoreboardObjective;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Scoreboard;
@@ -18,7 +19,7 @@ public class NoopScoreboardBackend implements ScoreboardBackend {
 
     @Override
     public @NotNull Scoreboard createEventTargetBoard(final @NotNull Player player) {
-        return player.getScoreboard();
+        return FoliaAdapter.getFoliaScoreboardManager().getPlayerScoreboard(player);
     }
 
     @Override

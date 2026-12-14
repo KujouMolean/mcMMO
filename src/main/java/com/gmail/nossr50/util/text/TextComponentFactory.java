@@ -106,7 +106,7 @@ public class TextComponentFactory {
                 .hoverEvent(HoverEvent.showText(hoverText))
                 .build();
 
-        mcMMO.getAudiences().player(player).sendMessage(wikiLinkComponent);
+        player.sendMessage(wikiLinkComponent);
     }
 
     // ---------------------------------------------------------------------------
@@ -121,7 +121,7 @@ public class TextComponentFactory {
         final Component space = Component.space();
 
         // TODO: Update system msg API
-        mcMMO.getAudiences().player(player).sendMessage(Component.textOfChildren(
+        player.sendMessage(Component.textOfChildren(
                 prefix, space,
                 getWebLinkTextComponent(McMMOWebLinks.WEBSITE), space,
                 getWebLinkTextComponent(McMMOWebLinks.DISCORD), space,
@@ -143,7 +143,7 @@ public class TextComponentFactory {
      */
     public static void sendPlayerSubSkillList(
             @NotNull Player player, @NotNull List<Component> subSkillComponents) {
-        final Audience audience = mcMMO.getAudiences().player(player);
+        final Audience audience = player;
         final Component atSign = LocaleLoader.getTextComponent("JSON.Hover.AtSymbolSkills");
         final Component space = Component.space();
 
